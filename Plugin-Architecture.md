@@ -12,3 +12,5 @@ A portable extension may integrate with the container by:
 * Augmenting or overriding the annotation-based metadata with metadata from some other source
 
 ## Proposal 2 : dynamic load
+
+## Proposal 3 : dynamic load with own implementation 
