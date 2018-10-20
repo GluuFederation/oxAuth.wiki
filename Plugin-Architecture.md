@@ -3,7 +3,9 @@ Goal of this page is to give a few proposals how new oxauth/oxtrust architecture
 
 # Plugin Architecture
 
-## Proposal 1 : static load
+## Proposal 1 : static load with Weld
+
+Weld is the reference implementation of CDI (Contexts and Dependency Injection for the Java EE Platform) 
 
 A portable extension may integrate with the container by:
 * Providing its own beans, interceptors and decorators to the container
