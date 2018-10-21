@@ -3,8 +3,11 @@
 Goal of this page is to give a few proposals how new oxauth/oxtrust architecture may look to push discussion in more constructive way forward.
 
 Content
+* [Preface](#preface)
 * [Proposal 1 : static load with Weld (Interceptors, Decorators, Events)](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-1--static-load-with-weld-interceptors-decorators-events)
 * [Proposal 2 : dynamic load with Weld and OSGi via Pax CDI](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-2--dynamic-load-with-weld-and-osgi-via-pax-cdi)
+
+## Preface
 
 ## Proposal 1 : static load with Weld (Interceptors, Decorators, Events)
 
