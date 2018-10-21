@@ -121,6 +121,12 @@ tracker.open();
 DictionaryService dictionary = (DictionaryService) tracker.getService();
 ```
 
+Service with Pac (for more examples check [this](https://ops4j1.jira.com/wiki/spaces/PAXCDI/pages/23953689/Cheat+Sheet) )
+```java
+@Inject
+@OsgiService(dynamic = true)
+private Instance<IceCreamService> iceCreamServices;
+```
 **Advantage**
 * Full support of dynamic loading/unloading of bundles (plugins/extensions)
 
