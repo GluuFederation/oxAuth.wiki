@@ -111,6 +111,16 @@ Hello from Bundle 5.
 
 More explanation [here in Felix docs](http://felix.apache.org/documentation.html).
 
+In short each bundle must declare interface and implementation. Interface part must be shared between bundles statically if we wish to keep system typesafe. Then each time bundle 1 needs service from bundle 2 it use look up (usually via tracker). Tracker handles complexity of dealing with dynamic service availability.
+
+```java
+tracker = new ServiceTracker(context, context.createFilter("(&(objectClass=" + DictionaryService.class.getName() + ")" + "(Language=*))"), null);
+tracker.open();
+
+// Get the dictionary service from bundle 2, or get null if bundle 2 is not available.
+DictionaryService dictionary = (DictionaryService) m_tracker.getService();
+```
+
 **Advantage**
 * Full support of dynamic loading/unloading of bundles (plugins/extensions)
 
