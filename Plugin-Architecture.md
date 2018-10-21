@@ -84,7 +84,32 @@ There are difference OSGi implementations.
 * Bosch IoT Gateway Software (Commercial)
 * Eclipse Gemini (Open Source)
 
-Google shows that Pax CDI is often referenced with [Apache Felix](http://felix.apache.org/)
+Google shows that Pax CDI is often referenced with [Apache Felix](http://felix.apache.org/). Therefore on this page I will stick to Apache Felix which seems to be good enough for oxauth/oxtrust.
+
+Felix can be started as easy as this 
+```
+java -jar bin/felix.jar
+```
+
+It goes with built-in shell which allows to install and start bundles (after installation bundle is not started). With shell it is easy to install, start, stop each bundle separately/dynamically.
+
+Example
+```
+g! install file:/path/to/bundle/bundle.jar
+g! lb
+START LEVEL 1
+   ID|State      |Level|Name
+    0|Active     |    0|System Bundle (3.0.0)
+    1|Active     |    1|Apache Felix Bundle Repository (1.6.2)
+    2|Active     |    1|Apache Felix Gogo Command (0.6.0)
+    3|Active     |    1|Apache Felix Gogo Runtime (0.6.0)
+    4|Active     |    1|Apache Felix Gogo Shell (0.6.0)
+    5|Installed  |    1|Example Bundle (1.0.0)
+g! start 5
+Hello from Bundle 5.
+```
+
+More explanation [here in Felix docs](http://felix.apache.org/documentation.html).
 
 **Advantage**
 * Full support of dynamic loading/unloading of bundles (plugins/extensions)
