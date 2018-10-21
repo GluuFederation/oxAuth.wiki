@@ -5,7 +5,6 @@ Goal of this page is to give a few proposals how new oxauth/oxtrust architecture
 Content
 * [Proposal 1 : static load with Weld (Interceptors, Decorators, Events)](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-1--static-load-with-weld-interceptors-decorators-events)
 * [Proposal 2 : dynamic load with Weld and OSGi via Pax CDI](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-2--dynamic-load)
-* [Proposal 3 : own dynamic load with Weld](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-3--own-dynamic-load-with-weld)
 
 ## Proposal 1 : static load with Weld (Interceptors, Decorators, Events)
 
@@ -71,7 +70,9 @@ Loading and unloading is performed via jar files and are static. CDI by it's nat
 
 ## Proposal 2 : dynamic load with Weld and OSGi via Pax CDI
 
+If we are ok with static nature of plugins/extension then best is to proceed with Weld's extension points (Proposal 1) but if it is not acceptable then we can add dynamic loading/unloading via OSGi and Pax CDI.
+
 [Pax CDI](https://ops4j1.jira.com/wiki/spaces/PAXCDI/overview) unites two powerful programming models, Contexts and Dependency Injection (CDI) from Java EE 6 and dynamic modules and services from OSGi.
 
-## Proposal 3 : own dynamic load with Weld 
+In OSGi plugins/extensions are called bundles. The core feature with Pax CDI is a bean from bundle A may inject a (proxy of a) bean provided by bundle B, if B has published the bean in the OSGi service registry.
 
