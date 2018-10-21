@@ -7,9 +7,6 @@ Content
 * [Proposal 2 : dynamic load with Weld and OSGi via Pax CDI](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-2--dynamic-load)
 * [Proposal 3 : own dynamic load with Weld](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-3--own-dynamic-load-with-weld)
 
-### Background 
-
-
 ## Proposal 1 : static load with Weld (Interceptors, Decorators, Events)
 
 oxAuth/oxTrust both are based on Weld which is the reference implementation of CDI (Contexts and Dependency Injection for the Java EE Platform). There are built-in concept of [extension](http://docs.jboss.org/weld/reference/latest/en-US/html_single/#extend)
@@ -20,7 +17,7 @@ A portable extension may integrate with the container by:
 * Providing a context implementation for a custom scope
 * Augmenting or overriding the annotation-based metadata with metadata from some other source
 
-With Weld Interceptors/Decorators it is possible to intercept any Bean and inject own code.
+With Weld Interceptors/Decorators it is possible to intercept any Bean and inject own code or add new beans.
 
 **How will it work?**
 Mainly there are 3 parts
