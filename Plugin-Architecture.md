@@ -146,3 +146,11 @@ private Instance<IceCreamService> iceCreamServices;
 
 How exactly are we going to license access? (Some interceptor that enforce license?) It would be nice to get more details on it.
 
+**What framework we want to use for plugins?**
+We have Weld as CDI in oxauth and oxtrust. So ideally we have to find how to bring plugin model into live with Weld.
+
+**Do we want core of the program be plugin itself too? **
+With Weld no. We can do it without Weld but it looks as too much effort.
+
+**Do we want to support versioning of the plugins?**
+Yes, each plugin sticks to concrete version of the core.
