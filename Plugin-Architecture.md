@@ -4,6 +4,8 @@ Goal of this page is to give a few proposals how new oxauth/oxtrust architecture
 
 Content
 * [Proposal 1 : static load with Weld (Interceptors, Decorators, Events)](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-1--static-load-with-weld-interceptors-decorators-events)
+* [Proposal 2 : dynamic load with Weld and OSGi via Pax CDI](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-2--dynamic-load)
+* [Proposal 3 : own dynamic load with Weld]
 
 ### Background 
 
@@ -36,6 +38,9 @@ Loading and unloading is performed via jar files and are static. CDI by it's nat
 **Disadvantages**
 * Main disadvantage is static loading.
 
-## Proposal 2 : dynamic load
+## Proposal 2 : dynamic load with Weld and OSGi via Pax CDI
 
-## Proposal 3 : dynamic load with own implementation http://docs.jboss.org/weld/reference/latest/en-US/html_single/#extend
+[Pax CDI](https://ops4j1.jira.com/wiki/spaces/PAXCDI/overview)
+
+## Proposal 3 : own dynamic load with Weld 
+
