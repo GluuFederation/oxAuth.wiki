@@ -6,9 +6,9 @@ Content
 ### Background 
 Goal of this page is to give a few proposals how new oxauth/oxtrust architecture may look to push discussion forward.
 
-## Proposal 1 : static load with Weld
+## Proposal 1 : static load with Weld (Interceptors, Decorators, Events)
 
-Weld is the reference implementation of CDI (Contexts and Dependency Injection for the Java EE Platform) 
+oxAuth/oxTrust both are based on Weld which is the reference implementation of CDI (Contexts and Dependency Injection for the Java EE Platform). There are built-in concept of [extension](http://docs.jboss.org/weld/reference/latest/en-US/html_single/#extend)
 
 A portable extension may integrate with the container by:
 * Providing its own beans, interceptors and decorators to the container
@@ -16,6 +16,8 @@ A portable extension may integrate with the container by:
 * Providing a context implementation for a custom scope
 * Augmenting or overriding the annotation-based metadata with metadata from some other source
 
+. CDI by it's nature is static 
+
 ## Proposal 2 : dynamic load
 
-## Proposal 3 : dynamic load with own implementation 
+## Proposal 3 : dynamic load with own implementation http://docs.jboss.org/weld/reference/latest/en-US/html_single/#extend
