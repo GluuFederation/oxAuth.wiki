@@ -118,7 +118,7 @@ tracker = new ServiceTracker(context, context.createFilter("(&(objectClass=" + D
 tracker.open();
 
 // Get the dictionary service from bundle 2, or get null if bundle 2 is not available.
-DictionaryService dictionary = (DictionaryService) m_tracker.getService();
+DictionaryService dictionary = (DictionaryService) tracker.getService();
 ```
 
 **Advantage**
