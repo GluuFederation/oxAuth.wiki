@@ -126,5 +126,4 @@ DictionaryService dictionary = (DictionaryService) m_tracker.getService();
 
 **Disadvantage**
 * Pax CDI only works with the traditional Pax Web Jetty container. It does not yet support the Pax Web Tomcat container. If we decide to move to another Web Application container (other then Jetty) we can face problems.
-* OSGi infrastructure is very flexible and dynamic but at the same time due to big amount parts it looks quite advanced and therefore not easy to dive in all details.
- 
+* OSGi infrastructure is very flexible and dynamic but at the same time due to big amount parts and dynamic nature there appear whole set of dynamic related issues (e.g. race condition and synchronization). Also we need to try what will happen if bundle 1 is executing bundle 2 code and we unload bundle 2 during execution. 
