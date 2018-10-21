@@ -71,7 +71,7 @@ Loading and unloading is performed via jar files and are static. CDI by it's nat
 
 ## Proposal 2 : dynamic load with Weld and OSGi via Pax CDI
 
-[Pax CDI](https://ops4j1.jira.com/wiki/spaces/PAXCDI/overview)
+[Pax CDI](https://ops4j1.jira.com/wiki/spaces/PAXCDI/overview) unites two powerful programming models, Contexts and Dependency Injection (CDI) from Java EE 6 and dynamic modules and services from OSGi.
 
 ## Proposal 3 : own dynamic load with Weld 
 
