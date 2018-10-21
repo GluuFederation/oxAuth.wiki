@@ -9,7 +9,7 @@ Content
 * [FAQ](#faq)
 
 ## Preface
-High level idea is to have two versions of products : CE (free) and EE (that consists of individual plugins). The topic itself is very wide and we can hit different paths here. However after Mike's comment re: Weld it seems we need to stick to what we have. Thus I've concentrated on two main ways how can we accomplish CE/EE with Weld.
+High level idea is to have two versions of products : CE (free) and EE (that consists of individual plugins). The topic itself is very wide and we can hit different paths here. However after Mike's comment about Weld, it seems we need to stick to what we have. Thus I've concentrated on two main ways how can we accomplish CE/EE with Weld.
 
 ## Proposal 1 : static load with Weld (Interceptors, Decorators, Events)
 
