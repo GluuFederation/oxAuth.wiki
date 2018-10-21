@@ -1,6 +1,6 @@
 # Plugin Architecture
 
-Goal of this page is to give a few proposals how new oxauth/oxtrust architecture may look to push discussion in more concentrated way forward.
+Goal of this page is to give a few proposals how new oxauth/oxtrust architecture may look to push discussion in more constructive way forward.
 
 Content
 * [Proposal 1 : static load with Weld (Interceptors, Decorators, Events)](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-1--static-load-with-weld-interceptors-decorators-events)
