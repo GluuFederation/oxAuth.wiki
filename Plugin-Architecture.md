@@ -6,6 +6,7 @@ Content
 * [Preface](#preface)
 * [Proposal 1 : static load with Weld (Interceptors, Decorators, Events)](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-1--static-load-with-weld-interceptors-decorators-events)
 * [Proposal 2 : dynamic load with Weld and OSGi via Pax CDI](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-2--dynamic-load-with-weld-and-osgi-via-pax-cdi)
+* [FAQ](#faq)
 
 ## Preface
 High level idea is to have two versions of products : CE (free) and EE (that consists of individual plugins). The topic itself is very wide and we can hit different paths here. However after Mike's comment re: Weld it seems we need to stick to what we have. Thus I've concentrated on two main ways how can we accomplish CE/EE with Weld.
