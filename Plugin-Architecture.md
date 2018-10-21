@@ -22,9 +22,15 @@ With Weld Interceptors/Decorators it is possible to intercept any Bean and injec
 **How will it work?**
 
 There can be 3 parts
-* interface part of the server - this is used to provide interfaces and annotations for interception which are used by both plugins (extensions) and  core (core implementation)
-* core of the server - main CE implementation
-* plugins - this are Weld extensions that can intercept/decorate CE implementation or add new functionality. 
+* interface part of the server (`server-interface`) - this is used to provide interfaces and annotations for interception which are used by both plugins (extensions) and  core (core implementation)
+* core of the server (`server-core`) - main CE implementation
+* plugins (`server-plugin`) - this are Weld extensions that can intercept/decorate CE implementation or add new functionality. 
+
+Example:
+
+First declare marker interface for interception `@Interceptable` (or `@Extendable` or whatever we like) in `server-interface`.
+
+Then in `server-core` (CE) mark method or class as interceptable. 
 
 ```java
 @ApplicationScoped
@@ -37,12 +43,28 @@ public class ServerFlowService {
 }
 ```
 
+Then in plugin we can 
+```java
+@Interceptor
+@Interceptable
+@Priority(2)
+public class ServerFlowServiceInterceptor {
+     @AroundInvoke
+    public Object manageTransaction(InvocationContext ctx) throws Exception {
+        // do whatever we wish here
+        return ctx.proceed();
+    }
+}
+```
+
+In interceptor we can differentiate by class type and method name. More advanced way is to use [decorators](http://docs.jboss.org/weld/reference/latest/en-US/html_single/#decorators)
+
 **How loading/unloading is performed?** 
 Loading and unloading is performed via jar files and are static. CDI by it's nature is static and therefore it by intention does not provide API for dynamic injection into CDI.
 
 **Advantages**
 * We have everything out of the box in Weld.
-* Injection can be made via Weld extensions
+* Interception and new functionality can be provided via Weld extensions
 
 **Disadvantages**
 * Main disadvantage is static loading.
