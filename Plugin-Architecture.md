@@ -84,7 +84,7 @@ If we are ok with static nature of plugins/extension then best is to proceed wit
 
 In OSGi plugins/extensions are called bundles. The core feature with Pax CDI is a bean from bundle A may inject a (proxy of a) bean provided by bundle B, if B has published the bean in the OSGi service registry.
 
-There are difference OSGi implementations. 
+There are different OSGi implementations: 
 * Apache Felix	(Open source)
 * Concierge OSGi (Open source)
 * Equinox OSGi (Open source)
