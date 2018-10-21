@@ -71,7 +71,7 @@ Loading and unloading is performed via jar files and are static. CDI by it's nat
 * Interception and new functionality can be provided via Weld extensions
 
 **Disadvantages**
-* Main disadvantage is static loading.
+* Main disadvantage is static loading. Restart of application is required.
 
 **Prove of concept**
 I've quickly drafted 3 modules inside oxauth and checked how easy is it to inject. It looks very easy and robust. Please check https://github.com/GluuFederation/oxAuth/tree/yuriyz_plugin_experiment_v3.1.5
