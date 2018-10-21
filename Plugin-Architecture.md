@@ -16,7 +16,23 @@ A portable extension may integrate with the container by:
 * Providing a context implementation for a custom scope
 * Augmenting or overriding the annotation-based metadata with metadata from some other source
 
-. CDI by it's nature is static 
+With Weld Interceptors/Decorators it is possible to intercept any Bean and inject own code.
+
+**How will it work?**
+Mainly there are 3 parts
+* interface part of the server - this is used to provide interfaces and annotations for interception which are used by both plugins (extensions) and  core (core implementation)
+* core of the server - main CE implementation
+* plugins - this are Weld extensions that can intercept/decorate CE implementation or add new functionality. 
+
+**How loading/unloading is performed?** 
+Loading and unloading is performed via jar files and are static. CDI by it's nature is static and therefore it by intention does not provide API for dynamic injection into CDI.
+
+**Advantages**
+* We have everything out of the box in Weld.
+* Injection can be made via Weld extensions
+
+**Disadvantages**
+* Main disadvantage is static loading.
 
 ## Proposal 2 : dynamic load
 
