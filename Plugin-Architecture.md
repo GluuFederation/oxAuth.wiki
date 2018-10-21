@@ -8,6 +8,7 @@ Content
 * [Proposal 2 : dynamic load with Weld and OSGi via Pax CDI](https://github.com/GluuFederation/oxAuth/wiki/Plugin-Architecture#proposal-2--dynamic-load-with-weld-and-osgi-via-pax-cdi)
 
 ## Preface
+High level idea is to have two versions of products : CE (free) and EE (that consists of individual plugins). The topic itself is very wide and we can hit different paths here. However after Mike's comment re: Weld it seems we need to stick to what we have. Thus I've concentrated on two main ways how can we accomplish CE/EE with Weld.
 
 ## Proposal 1 : static load with Weld (Interceptors, Decorators, Events)
 
@@ -137,3 +138,10 @@ private Instance<IceCreamService> iceCreamServices;
 * Pax CDI only works with the traditional Pax Web Jetty container. It does not yet support the Pax Web Tomcat container. If we decide to move to another Web Application container (other then Jetty) we can face problems.
 * OSGi infrastructure is very flexible and dynamic but at the same time due to big amount parts and dynamic nature there appear whole set of dynamic related issues (e.g. race condition and synchronization). Also we need to try what will happen if bundle 1 is executing bundle 2 code and we unload bundle 2 during execution. 
 * With OSGi oxauth/oxtrust developer must produce concurrency safe code with appropriate locking. To get an idea please check [felix examples](http://felix.apache.org/documentation/tutorials-examples-and-presentations/apache-felix-osgi-tutorial.html).
+
+## FAQ
+
+**Will (15 Oct 18): I don't think we want to use a license file in the code. I think it would be easier to license access to a repo with EE extensions**
+
+How exactly are we going to license access? (Some interceptor that enforce license?) It would be nice to get more details on it.
+
