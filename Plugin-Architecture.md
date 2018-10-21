@@ -73,6 +73,9 @@ Loading and unloading is performed via jar files and are static. CDI by it's nat
 **Disadvantages**
 * Main disadvantage is static loading.
 
+**Prove of concept**
+I've quickly drafted 3 modules inside oxauth and checked how easy is it to inject. It looks very easy and robust. Please check https://github.com/GluuFederation/oxAuth/tree/yuriyz_plugin_experiment_v3.1.5
+
 ## Proposal 2 : dynamic load with Weld and OSGi via Pax CDI
 
 If we are ok with static nature of plugins/extension then best is to proceed with Weld's extension points (Proposal 1) but if it is not acceptable then we can add dynamic loading/unloading via [OSGi](https://www.osgi.org/) and [Pax CDI](https://ops4j1.jira.com/wiki/spaces/PAXCDI/overview).
