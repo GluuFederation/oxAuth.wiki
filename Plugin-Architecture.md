@@ -70,9 +70,26 @@ Loading and unloading is performed via jar files and are static. CDI by it's nat
 
 ## Proposal 2 : dynamic load with Weld and OSGi via Pax CDI
 
-If we are ok with static nature of plugins/extension then best is to proceed with Weld's extension points (Proposal 1) but if it is not acceptable then we can add dynamic loading/unloading via OSGi and Pax CDI.
+If we are ok with static nature of plugins/extension then best is to proceed with Weld's extension points (Proposal 1) but if it is not acceptable then we can add dynamic loading/unloading via [OSGi](https://www.osgi.org/) and [Pax CDI](https://ops4j1.jira.com/wiki/spaces/PAXCDI/overview).
 
 [Pax CDI](https://ops4j1.jira.com/wiki/spaces/PAXCDI/overview) unites two powerful programming models, Contexts and Dependency Injection (CDI) from Java EE 6 and dynamic modules and services from OSGi.
 
 In OSGi plugins/extensions are called bundles. The core feature with Pax CDI is a bean from bundle A may inject a (proxy of a) bean provided by bundle B, if B has published the bean in the OSGi service registry.
 
+There are difference OSGi implementations. 
+* Apache Felix	(Open source)
+* Concierge OSGi (Open source)
+* Equinox OSGi (Open source)
+* Knopflerfish (Open Source)
+* Bosch IoT Gateway Software (Commercial)
+* Eclipse Gemini (Open Source)
+
+Google shows that Pax CDI is often referenced with [Apache Felix](http://felix.apache.org/)
+
+**Advantage**
+* Full support of dynamic loading/unloading of bundles (plugins/extensions)
+
+**Disadvantage**
+* Pax CDI only works with the traditional Pax Web Jetty container. It does not yet support the Pax Web Tomcat container. If we decide to move to another Web Application container (other then Jetty) we can face problems.
+* OSGi infrastructure is very flexible and dynamic but at the same time due to big amount parts it looks quite advanced and therefore not easy to dive in all details.
+ 
