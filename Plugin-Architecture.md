@@ -25,7 +25,7 @@ Mainly there are 3 parts
 * core of the server - main CE implementation
 * plugins - this are Weld extensions that can intercept/decorate CE implementation or add new functionality. 
 
-```
+```java
 @ApplicationScoped
 public class ServerFlowService {
 
