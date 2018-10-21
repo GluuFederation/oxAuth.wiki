@@ -20,7 +20,8 @@ A portable extension may integrate with the container by:
 With Weld Interceptors/Decorators it is possible to intercept any Bean and inject own code or add new beans.
 
 **How will it work?**
-Mainly there are 3 parts
+
+There can be 3 parts
 * interface part of the server - this is used to provide interfaces and annotations for interception which are used by both plugins (extensions) and  core (core implementation)
 * core of the server - main CE implementation
 * plugins - this are Weld extensions that can intercept/decorate CE implementation or add new functionality. 
