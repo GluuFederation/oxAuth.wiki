@@ -25,6 +25,17 @@ Mainly there are 3 parts
 * core of the server - main CE implementation
 * plugins - this are Weld extensions that can intercept/decorate CE implementation or add new functionality. 
 
+```
+@ApplicationScoped
+public class ServerFlowService {
+
+    @Interceptable
+    public void handle(String param) {
+        // handler code here
+    }
+}
+```
+
 **How loading/unloading is performed?** 
 Loading and unloading is performed via jar files and are static. CDI by it's nature is static and therefore it by intention does not provide API for dynamic injection into CDI.
 
