@@ -1,4 +1,5 @@
 Server: ce-ob.gluu.org
+
 Instructions: https://openid.net/certification/fapi_op_testing/
 
 | Test name     | Passed ? (Yes/No) | Logs link (must be public link to certification.openid.net) |
