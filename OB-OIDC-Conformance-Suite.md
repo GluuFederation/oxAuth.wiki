@@ -8,6 +8,12 @@ Instructions: https://openid.net/certification/fapi_op_testing/
 | fapi-r-ensure-redirect-uri-is-registered     | Yes | https://www.certification.openid.net/log-detail.html?log=GGkMRuDxsf  |
 | fapi-r-reject-plain-pkce     | Yes | https://www.certification.openid.net/log-detail.html?log=PdTkOCM140  |
 | fapi-r-require-pkce     | Yes | https://www.certification.openid.net/log-detail.html?log=5iu5FcreaW  |
-
-
-  
+|      | Yes |   |
+|      | Yes |   |
+|      | Yes |   |
+|      | Yes |   |
+|      | Yes |   |
+|      | Yes |   |
+|      | Yes |   |
+|      | Yes |   |
+|      | Yes |   |
