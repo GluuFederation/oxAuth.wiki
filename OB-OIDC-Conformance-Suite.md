@@ -29,7 +29,9 @@ Instructions: https://openid.net/certification/fapi_op_testing/
 | fapi-rw-id2-ensure-request-object-with-invalid-signature-fails     | No | https://www.certification.openid.net/log-detail.html?log=8hzBXlEqcT&public=true  |
 | fapi-rw-id2-ensure-matching-key-in-authorization-request     | No | https://www.certification.openid.net/log-detail.html?log=cKWLSOy0dJ&public=true  |
 | fapi-rw-id2-ensure-authorization-request-without-request-object-fails     | No | https://www.certification.openid.net/log-detail.html?log=qUbMezQxH3&public=true  |
-|      | No |   |
-|      | No |   |
-|      | No |   |
-|      | No |   |
+| fapi-rw-id2-ensure-redirect-uri-in-authorization-request     | No | https://www.certification.openid.net/log-detail.html?log=yt9s37aIxs&public=true  |
+| fapi-rw-id2-ensure-response-type-code-fails     | No | https://www.certification.openid.net/log-detail.html?log=aNfUkiNcTU&public=true  |
+| fapi-rw-id2-ensure-client-id-in-token-endpoint     | No | https://www.certification.openid.net/log-detail.html?log=gGl0uqbVmj&public=true  |
+| fapi-rw-id2-ensure-mtls-holder-of-key-required     | No | https://www.certification.openid.net/log-detail.html?log=JQS2m92mnX&public=true  |
+| fapi-rw-id2-ensure-authorization-code-is-bound-to-client     | No | https://www.certification.openid.net/log-detail.html?log=bEBpa0FHRB&public=true  |
+| fapi-rw-id2-refresh-token     | No | https://www.certification.openid.net/log-detail.html?log=9B10iv4CEp&public=true  |
