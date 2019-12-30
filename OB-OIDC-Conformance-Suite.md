@@ -9,7 +9,7 @@ Instructions: https://openid.net/certification/fapi_op_testing/
 | fapi-r-reject-plain-pkce     | Pending Manual Revision | https://www.certification.openid.net/log-detail.html?log=EQ1JGg8wac&public=true  |
 | fapi-r-require-pkce     | Pending Manual Revision | https://www.certification.openid.net/log-detail.html?log=YXpnDibgHH&public=true  |
 | fapi-r-code-id-token-with-mtls     | No | https://www.certification.openid.net/log-detail.html?log=c3MNUQ7sj3&public=true  |
-| fapi-rw-id2-discovery-end-point-verification     | Yes | https://www.certification.openid.net/log-detail.html?log=zw65PKg77Z&public=true  |
+| fapi-rw-id2-discovery-end-point-verification     | Yes | https://www.certification.openid.net/log-detail.html?log=vsnDW6x35Q&public=true  |
 |      | Yes |   |
 |      | Yes |   |
 |      | Yes |   |
