@@ -4,6 +4,8 @@ Instructions: https://openid.net/certification/fapi_op_testing/
 
 Test Suite: https://www.certification.openid.net/
 
+Plan public link: https://www.certification.openid.net/plan-detail.html?plan=vT76Sxbk2F7CT&public=true
+
 Plan public link (Yuriy Z): https://www.certification.openid.net/plan-detail.html?plan=4odwd7jxzLuiZ&public=true
 
 | Test name     | Passed ? (Yes/No) | Manual Review Passed: (Yes/No) | Logs link (must be public link to certification.openid.net) |
