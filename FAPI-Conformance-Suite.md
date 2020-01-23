@@ -4,7 +4,7 @@ Instructions: https://openid.net/certification/fapi_op_testing/
 
 Test Suite: https://www.certification.openid.net/
 
-Plan public link: https://www.certification.openid.net/plan-detail.html?plan=vT76Sxbk2F7CT&public=true
+Plan public link: https://www.certification.openid.net/plan-detail.html?plan=3DZtLh62LPD9K&public=true
 
 Plan public link (Yuriy Z sandbox): https://www.certification.openid.net/plan-detail.html?plan=4odwd7jxzLuiZ&public=true
 
@@ -18,7 +18,7 @@ Submission: https://openid.net/certification/fapi_op_submission/
 | fapi-r-require-pkce     | No | No | https://www.certification.openid.net/log-detail.html?log=YXpnDibgHH&public=true  |
 | fapi-r-code-id-token-with-mtls     | No | No | https://www.certification.openid.net/log-detail.html?log=c3MNUQ7sj3&public=true  |
 | fapi-rw-id2-discovery-end-point-verification     | Yes | | https://www.certification.openid.net/log-detail.html?log=vsnDW6x35Q&public=true  |
-| fapi-rw-id2     | No | | https://www.certification.openid.net/log-detail.html?log=SjT2eZddzi&public=true  |
+| fapi-rw-id2     | No | | https://www.certification.openid.net/log-detail.html?log=5Yl4ocOiuP&public=true  |
 | fapi-rw-id2-user-rejects-authentication     | No | | https://www.certification.openid.net/log-detail.html?log=YMYnlzY8Ip&public=true  |
 | fapi-rw-id2-ensure-request-object-with-multiple-aud-succeeds     | No | | https://www.certification.openid.net/log-detail.html?log=e1BmWTUS0p&public=true  |
 | fapi-rw-id2-ensure-authorization-request-without-state-success     | No | | https://www.certification.openid.net/log-detail.html?log=aSkPSuNovf&public=true  |
