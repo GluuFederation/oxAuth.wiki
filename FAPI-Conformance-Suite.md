@@ -56,7 +56,7 @@ Submission: https://openid.net/certification/fapi_op_submission/
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-authorization-request-without-state-success     | Yes | | https://www.certification.openid.net/log-detail.html?log=SNb34hyLgL&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-response-mode-query     | Yes | | https://www.certification.openid.net/log-detail.html?log=C9UnG8TNNc&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-different-nonce-inside-and-outside-request-object    | Yes | | https://www.certification.openid.net/log-detail.html?log=lFmXsjqWjC&public=true  |
-| fapi-rw private_key_jwt | fapi-rw-id2-ensure-registered-redirect-uri     | Yes | | https://www.certification.openid.net/log-detail.html?log=FmjWb6Hhnq&public=true  |
+| fapi-rw private_key_jwt | fapi-rw-id2-ensure-registered-redirect-uri     | No | No | https://www.certification.openid.net/log-detail.html?log=FmjWb6Hhnq&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-request-object-with-long-nonce     | Yes | | https://www.certification.openid.net/log-detail.html?log=6izkUyEWTG&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-request-object-with-long-state     | Yes | | https://www.certification.openid.net/log-detail.html?log=WSo5ePfs03&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-request-object-without-exp-fails     | Yes | | https://www.certification.openid.net/log-detail.html?log=XPYCGTf9WZ&public=true  |
@@ -71,7 +71,7 @@ Submission: https://openid.net/certification/fapi_op_submission/
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-request-object-with-invalid-signature-fails     | Yes | | https://www.certification.openid.net/log-detail.html?log=qAdU4eAL0H&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-matching-key-in-authorization-request     | Yes | | https://www.certification.openid.net/log-detail.html?log=k67vVkuCm8&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-authorization-request-without-request-object-fails     | Yes | | https://www.certification.openid.net/log-detail.html?log=zvOreE3flg&public=true  |
-| fapi-rw private_key_jwt | fapi-rw-id2-ensure-redirect-uri-in-authorization-request     | Yes | | https://www.certification.openid.net/log-detail.html?log=V49shZQQsx&public=true  |
+| fapi-rw private_key_jwt | fapi-rw-id2-ensure-redirect-uri-in-authorization-request     | No | No | https://www.certification.openid.net/log-detail.html?log=V49shZQQsx&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-response-type-code-fails     | Yes | | https://www.certification.openid.net/log-detail.html?log=5ApJYX1dgk&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-client-id-in-token-endpoint     | Yes | | https://www.certification.openid.net/log-detail.html?log=IwhmKCC1N4&public=true  |
 | fapi-rw private_key_jwt | fapi-rw-id2-ensure-mtls-holder-of-key-required     | Yes | | https://www.certification.openid.net/log-detail.html?log=iSIT8je2Zu&public=true  |
