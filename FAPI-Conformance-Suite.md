@@ -49,3 +49,8 @@ Submission: https://openid.net/certification/fapi_op_submission/
 | fapi-rw mtls | fapi-rw-id2-refresh-token     | Yes | | https://www.certification.openid.net/log-detail.html?log=W6LVtiON7l&public=true  |
 | fapi-rw mtls | fapi-rw-id2-attempt-reuse-authorisation-code-after-30seconds     | Yes | | https://www.certification.openid.net/log-detail.html?log=MPs9YWrjir&public=true  |
 | fapi-rw mtls | fapi-rw-id2-attempt-reuse-authorisation-code-after-one-second     | Yes | | https://www.certification.openid.net/log-detail.html?log=dCTo1ZeY1E&public=true  |
+| fapi-rw private_key_jwt |      | Yes | |   |
+| fapi-rw private_key_jwt |      | Yes | |   |
+| fapi-rw private_key_jwt |      | Yes | |   |
+| fapi-rw private_key_jwt |      | Yes | |   |
+| fapi-rw private_key_jwt |      | Yes | |   |
