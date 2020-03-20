@@ -24,3 +24,7 @@ Or if it's corrupted:
 "Unable to load script `urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport`. Python script is not valid. _Open script for correction?_"
 
 In this way we can guide customer and provide solution for most cases.
+
+We should show events with proposed fix in console similar as Intelij IDEA makes it. Links are clickable and performs actions for given event.
+
+https://i.stack.imgur.com/pXQvQ.png
