@@ -10,7 +10,7 @@ Customer reports that authentication does not work. It opens support ticket with
 
 Which in English means that script can't be loaded. Is it corrupted? Is it enabled? Is it valid script by design?
 
-We can semi-automate process of resolving such issues. At the time of value oxauth can post error with `code` and `parameters` to persistence. oxtrust can show it and depending on problem propose fix.
+We can semi-automate process of resolving such issues. At the time of failure oxauth can post error with `code` and `parameters` to persistence (not only log it). oxtrust can show it and depending on problem propose fix.
 
 **oxauth posts** : 
 `{"error":"invalid_script", "acr":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"}`
