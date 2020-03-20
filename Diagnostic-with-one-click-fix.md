@@ -27,4 +27,4 @@ In this way we can guide customer and provide solution for most cases.
 
 We should show events with proposed fix in console similar as Intelij IDEA makes it. Links are clickable and performs actions for given event.
 
-https://i.stack.imgur.com/pXQvQ.png
+![](https://i.stack.imgur.com/pXQvQ.png)
