@@ -1,4 +1,4 @@
-In oxauth we can get different problems. Many of them goes as support tickets which consumes time from all customer, support engineer, software engineer etc.
+In oxauth we can get different problems. Many of them goes as support tickets which consumes time from all - customers, support engineers, software engineers etc.
 
 Lets consider following example:
 Customer reports that authentication does not work. It opens support ticket with log where we can see:
