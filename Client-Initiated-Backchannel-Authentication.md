@@ -38,23 +38,23 @@ These attributes were added to process all CIBA requests per client.
 
 CIBA is integrated with Firebase in order to send notifications to the AD(Authentication Device), therefore in the configuration is needed some parameters used by CIBA implementation to do that.
 
-![](https://drive.google.com/file/d/1WcrjdoTO9Y2iWv_xmb58kugMX4vSCBNZ/view)
+![](https://i.imgur.com/Q2mKiL9.png)
 
 Once the whole configuration is done according to the previous documentation and with Firebase activated, you can use it to test your environment. It has been implemented a demo page just to be sure that the whole configuration is working and that the flow is completed. To test it, you can navigate to `/ciba`, for instance, *https://test.gluu.org/ciba*, here there is a screenshot that you should see.
 
-# IMAGE 1
+![](https://i.imgur.com/Ja8Tz45.png)
 
 Also the page is going to ask you the permission to receive push notifications, you should allow it. After that press `Authenticate User` button, that is going to go to the common authentication flow. This is done because it is important to associate this navigator as your AD.
 
 Once you finish the flow you will be back again to the same page, but you should have your `Id Token` in the screen. After some seconds below of that section, you also will see a section called `Instance ID Token`, this is your Firebase identificator that will be used by CIBA to send you push notifications. Here you can press `Delete Token` button just to update that token and create a new one. In a technical view, here the navigator called to `/bc-deviceRegistration` endpoint, just to associate that device with your profile.
 
-# IMAGE 2
+![](https://i.imgur.com/vRgwyCz.png)
 
 ## oxAuth RP
 
 This module allows you to test all flows that CIBA has. Here you should load the page and access it using the environment that you set up.
 
-# IMAGE 4
+![](https://i.imgur.com/aloR0BX.png)
 
 #### Dynamic Client Registration
 
@@ -72,7 +72,7 @@ Also you can use the next section below those fields to get information of an al
 
 #### Backchannel Authentication Endpoint
 
-# IMAGE 5
+![](https://i.imgur.com/QhquC3P.png)
 
 This form allows you to send CIBA requests, it will use the client data that was already done in the previous section.
 
@@ -94,22 +94,22 @@ This form allows you to send CIBA requests, it will use the client data that was
 #### Poll Flow
 In this case, this `oxAuth-RP` module only is going to register the request and the user has to call `/token` endpoint many times until it returns the authentication result. Therefore, in the screen you will see only this data.
 
-# IMAGE 6
+![](https://i.imgur.com/cZ5ameb.png)
 
 After that you can use `Token Endpoint` section to process all calls until OP has a result of the authentication request. Here is an example of the call.
 
-# IMAGE 7
+![](https://i.imgur.com/PDzCvfA.png)
 
 #### Ping Flow
 In this case, the `oxAuth-RP` module is going to be pending to receive the callback from the OP and the screen will be automatically updated according to the result.
 
 First step, CIBA request registered:
 
-# IMAGE 8
+![](https://i.imgur.com/o9mktQR.png)
 
 After end user allows/rejects the authentication, the `oxAuth-RP` will show you the result in the same section.
 
-# IMAGE 9
+![](https://i.imgur.com/Sg7ZfhK.png)
 
 #### Push Flow
 
@@ -117,8 +117,8 @@ This flow also uses client notification endpoint to receive the authentication r
 
 First step, CIBE request registered:
 
-# IMAGE 10
+![](https://i.imgur.com/17lTAg7.png)
 
 After end user allows/rejects the authentication, you will see automatically the result in the same screen.
 
-# IMAGE 11
+![](https://i.imgur.com/rr1FmVK.png)
