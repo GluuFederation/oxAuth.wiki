@@ -38,7 +38,7 @@ These attributes were added to process all CIBA requests per client.
 
 CIBA is integrated with Firebase in order to send notifications to the AD(Authentication Device), therefore in the configuration is needed some parameters used by CIBA implementation to do that.
 
-# IMAGE 3
+![](https://drive.google.com/open?id=1WcrjdoTO9Y2iWv_xmb58kugMX4vSCBNZ)
 
 Once the whole configuration is done according to the previous documentation and with Firebase activated, you can use it to test your environment. It has been implemented a demo page just to be sure that the whole configuration is working and that the flow is completed. To test it, you can navigate to `/ciba`, for instance, *https://test.gluu.org/ciba*, here there is a screenshot that you should see.
 
