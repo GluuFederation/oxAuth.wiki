@@ -18,6 +18,10 @@ This is the list of new properties or some others that have to be considered whe
 | backchannelBindingMessagePattern | *regex* | This is a regex used to validate the content in the binding_message parameter sent by the client. |
 | backchannelAuthenticationResponseExpiresIn | | Default limit time used to process the authentication response. |
 | backchannelAuthenticationResponseInterval | | Default interval recommended to the client to call to the /token endpoint to verify whether client has answered or not. |
+| backchannelRequestsProcessorJobIntervalSec | | Time interval used for the job responsible to process all requests. |
+| backchannelRequestsProcessorJobChunkSize | | Max limit of requests that every cycle in the job can process. |
+| cibaGrantLifeExtraTimeSec | | Extra time added for a CIBA request in cache in order to have extra time which client could use to do the `/token` endpoint call. |
+| cibaMaxExpirationTimeAllowedSec | | Limit of time that client could send in the CIBA authorization request, it's only used as a validation. |
 | backchannelLoginHintClaims | inum uid mail | Determines which value is going to be shared by the client to identify his client. |
 | cibaEndUserNotificationConfig | | This property contains a set of other properties related to Firebase configuration. It could be gotten from the Firebase console. One of the fields *notificationKey* must be put encrypted, therefore it is highly recommended to use oxTrust to put this value. |
 | grantTypesSupported | | There is a new grant type for this implementation and according to the specifications, this must be *urn:openid:params:grant-type:ciba* |
