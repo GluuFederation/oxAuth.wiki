@@ -38,6 +38,19 @@ These attributes were added to process all CIBA requests per client.
 | oxAuthBackchannelTokenDeliveryMode | Defines the flow that will be used by the client, this value is one of the supported modes configured in the oxAuth json property *backchannelTokenDeliveryModesSupported* |
 | oxAuthBackchannelUserCodeParameter | Defines whether this client will be able to sent a User Code or not. |
 
+#### Ciba Entries in DB
+
+A new kind of entry was added in order to keep CIBA request data, it's mainly used to process expired requests, these entries have these attributes:
+
+| Attribute | Description |
+|--|--|
+| authReqId | Authentication request identifier, it's also used to filter as a unique key. |
+| clnId | Client identifier |
+| usrId | User identifier |
+| creationDate | Date time of the request when this is received. |
+| exp | Date time when this specific request is going to be expired. |
+| oxStatus | Status of the request, this could contain these values: `pending`, `granted`, `denied`, `expired`, `in_process` |
+
 ## How to test
 
 CIBA is integrated with Firebase in order to send notifications to the AD(Authentication Device), therefore in the configuration is needed some parameters used by CIBA implementation to do that.
