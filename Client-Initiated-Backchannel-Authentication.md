@@ -8,7 +8,7 @@ This is the list of new properties or some others that have to be considered whe
 
 | Property | Values | Description |
 |----------|--------|-------------|
-| backchannelClientId | | Client identificator that will be used to process all CIBA requests |
+| backchannelClientId | | Client identificator that will be used to associate end-user device. |
 | backchannelRedirectUri | | Url used to process the callback once the authentication/authorization is done |
 | backchannelAuthenticationEndpoint | | CIBA Endpoint used to initiate the authentication/authorization flow using CIBA flow. |
 | backchannelDeviceRegistrationEndpoint | | CIBA Endpoint used to associate a device with a people entry. This device would be used to process all authentications/authorizations steps |
