@@ -1,5 +1,12 @@
 ### CIBA
 
+## Public documentation
+In order to understand more about CIBA flows and data about requests and responses, it's important to have a general overview of this document:
+[https://gluu.org/docs/gluu-server/4.2/admin-guide/ciba/](https://gluu.org/docs/gluu-server/4.2/admin-guide/ciba/)
+
+Also specs are pretty helpful:
+[https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0-ID1.html](https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0-ID1.html)
+
 ## Configuration
 
 #### oxAuth Json Configuration
@@ -57,7 +64,7 @@ CIBA is integrated with Firebase in order to send notifications to the AD(Authen
 
 ![](https://i.imgur.com/Q2mKiL9.png)
 
-Once the whole configuration is done according to the previous documentation and with Firebase activated, you can use it to test your environment. It has been implemented a demo page just to be sure that the whole configuration is working and that the flow is completed. To test it, you can navigate to `/ciba`, for instance, *https://test.gluu.org/ciba*, here there is a screenshot that you should see.
+Once the whole configuration is done according to the previous documentation and with Firebase activated, you can use it to test your environment. It has been implemented a demo page just to be sure that the whole configuration is working and that the flow is completed. To test it, you can navigate to `/ciba`, for instance, *https://test.gluu.org/oxauth/ciba*, here there is a screenshot that you should see.
 
 ![](https://i.imgur.com/Ja8Tz45.png)
 
