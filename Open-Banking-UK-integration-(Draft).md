@@ -35,7 +35,7 @@ https://gluu.org/docs/gluu-server/4.2/developer-guide/tips-cust-script-pages
 Most important sections related to this custom Open Banking UK should be: `Consent Gathering` and `Person Authentication`. To show custom authorization page, should be used `getPageForStep` method that should point to the new JSF page and also `prepareForStep` method to load required data from consent service and bank account service.
 
 #### Open Banking Consent ID
-Gluu AS supports custom parameters in authorization flow, it should be previously configured in the server as an allowed custom parameter and authorization server will share that value between the whole flow. OBConnect can validate that custom parameter and depending on the value, ASPSP should load all permissions previously registered.
+Open Banking UK uses consent id to process authorization flow and Gluu AS supports custom parameters in authorization flow, it should be previously configured in the server as an allowed custom parameter and authorization server will share that value between the whole flow. OBConnect can validate that custom parameter and depending on the value, ASPSP should load all permissions previously registered.
 
 This custom parameter can be used in normal request with query params and also can be used in JWT request object. Custom parameters are also in the context inside interception scripts. In general you can see the list of supported parameters in Gluu AS, custom params can be sent also as query params.
 
