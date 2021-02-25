@@ -1,5 +1,157 @@
+Create client : 
+* with access token as jwt (`accessTokenAsJwt=true`)
+* invoke introspection script during access token creation (`runIntrospectionScriptBeforeAccessTokenAsJwtCreationAndIncludeClaims=true`)
+* Add introspection script and add it to client (otherwise it will not be invoked)
+
+```
+dn: inum=0008-525a95a3-5fe1-4ecf-878c-06f438e3f500,ou=clients,o=gluu
+objectClass: oxAuthClient
+objectClass: top
+del: false
+displayName: Retain Claims Client
+inum: 0008-525a95a3-5fe1-4ecf-878c-06f438e3f500
+oxAccessTokenAsJwt: true
+oxAttributes:: ew0KICAidGxzQ2xpZW50QXV0aFN1YmplY3REbiI6IG51bGwsDQogICJydW5Jb
+ nRyb3NwZWN0aW9uU2NyaXB0QmVmb3JlQWNjZXNzVG9rZW5Bc0p3dENyZWF0aW9uQW5kSW5jbHVk
+ ZUNsYWltcyI6IHRydWUsDQogICJrZWVwQ2xpZW50QXV0aG9yaXphdGlvbkFmdGVyRXhwaXJhdGl
+ vbiI6IGZhbHNlLA0KICAiYWxsb3dTcG9udGFuZW91c1Njb3BlcyI6IGZhbHNlLA0KICAic3Bvbn
+ RhbmVvdXNTY29wZXMiOiBbDQogICAgDQogIF0sDQogICJzcG9udGFuZW91c1Njb3BlU2NyaXB0R
+ G5zIjogWw0KICAgIA0KICBdLA0KICAiYmFja2NoYW5uZWxMb2dvdXRVcmkiOiBbDQogICAgDQog
+ IF0sDQogICJiYWNrY2hhbm5lbExvZ291dFNlc3Npb25SZXF1aXJlZCI6IGZhbHNlLA0KICAiYWR
+ kaXRpb25hbEF1ZGllbmNlIjogWw0KICAgIA0KICBdLA0KICAicG9zdEF1dGhuU2NyaXB0cyI6IF
+ sNCiAgICAiaW51bT1BNTFELkY3MkEsb3U9c2NyaXB0cyxvPWdsdXUiDQogIF0sDQogICJjb25zZ
+ W50R2F0aGVyaW5nU2NyaXB0cyI6IFsNCiAgICANCiAgXSwNCiAgImludHJvc3BlY3Rpb25TY3Jp
+ cHRzIjogWw0KICAgICAiaW51bT0yREFGLUFBOTAsb3U9c2NyaXB0cyxvPWdsdXUiDQogIF0sDQo
+ gICJycHRDbGFpbXNTY3JpcHRzIjogWw0KICAgIA0KICBdDQp9
+oxAuthAppType: web
+oxAuthBackchannelUserCodeParameter: false
+oxAuthClientSecret: dApfwy7qGfBIGHf8802DoQ==
+oxAuthGrantType: authorization_code
+oxAuthGrantType: client_credentials
+oxAuthGrantType: implicit
+oxAuthGrantType: refresh_token
+oxAuthIdTokenSignedResponseAlg: HS256
+oxAuthLogoutSessionRequired: false
+oxAuthLogoutURI: https://ce-dev5.gluu.org/identity/ssologout.htm
+oxAuthPostLogoutRedirectURI: https://ce-dev5.gluu.org/identity/finishlogout.
+ htm
+oxAuthRedirectURI: https://ce-dev5.gluu.org/identity/authcode.htm
+oxAuthRedirectURI: https://ce-dev5.gluu.org/identity/scim/auth
+oxAuthRedirectURI: https://ce-dev5.gluu.org/oxauth-rp/home.htm
+oxAuthRedirectURI: https://client.example.com/cb
+oxAuthRequireAuthTime: false
+oxAuthResponseType: code
+oxAuthResponseType: id_token
+oxAuthScope: inum=10B2,ou=scopes,o=gluu
+oxAuthScope: inum=6D99,ou=scopes,o=gluu
+oxAuthScope: inum=764C,ou=scopes,o=gluu
+oxAuthScope: inum=F0C4,ou=scopes,o=gluu
+oxAuthSubjectType: public
+oxAuthTokenEndpointAuthMethod: client_secret_basic
+oxAuthTrustedClient: false
+oxClaimRedirectURI: https://ce-dev5.gluu.org/oxauth/restv1/uma/gather_claims
+oxDisabled: false
+oxIncludeClaimsInIdToken: false
+oxLastAccessTime: 20201125150523.157Z
+oxLastLogonTime: 20201125150523.157Z
+oxPersistClientAuthorizations: false
+oxRptAsJwt: false
+```
+
+**Introspection script**
+
+Allows to persist data with refresh token and then pass it to access token during refreshing.
+
+```
+# oxAuth is available under the MIT License (2008). See http://opensource.org/licenses/MIT for full text.
+# Copyright (c) 2021, Gluu
+#
+# Author: Yuriy Zabrovarnyy
+#
+#
+
+from org.gluu.model.custom.script.type.introspection import IntrospectionType
+from java.lang import String
+from org.gluu.oxauth.model.common import AuthorizationGrantList
+from org.gluu.service.cdi.util import CdiUtil
+from org.gluu.oxauth.service import GrantService
+from org.gluu.oxauth.model.ldap import TokenType
+from org.gluu.oxauth.model.ldap import TokenLdap
+
+class Introspection(IntrospectionType):
+    def __init__(self, currentTimeMillis):
+        self.currentTimeMillis = currentTimeMillis
+
+    def init(self, configurationAttributes):
+        print "Introspection script (retain claims). Initializing ..."
+        print "Introspection script (retain claims). Initialized successfully"
+
+        return True
+
+    def destroy(self, configurationAttributes):
+        print "Introspection script (retain claims). Destroying ..."
+        print "Introspection script (retain claims). Destroyed successfully"
+        return True
+
+    def getApiVersion(self):
+        return 1
+
+    # Returns boolean, true - apply introspection method, false - ignore it.
+    # This method is called after introspection response is ready. This method can modify introspection response.
+    # Note :
+    # responseAsJsonObject - is org.codehaus.jettison.json.JSONObject, you can use any method to manipulate json
+    # context is reference of org.gluu.oxauth.service.external.context.ExternalIntrospectionContext (in https://github.com/GluuFederation/oxauth project, )
+    def modifyResponse(self, responseAsJsonObject, context):
+        print "modifyResponse invoked"
+
+        authorizationGrantList = CdiUtil.bean(AuthorizationGrantList)
+        grantService = CdiUtil.bean(GrantService)
+
+        refreshToken = context.getHttpRequest().getParameter("refresh_token")
+        if refreshToken is None:
+            print "No refresh token parameter. Put original claim - claim1=value1"
+            responseAsJsonObject.accumulate("claim1", "value1") # AT1
+
+            # save it also in refresh token
+            grants = grantService.getGrantsByGrantId(context.getTokenGrant().getGrantId())
+            RT1 = {}
+            for grant in grants:
+                if (grant.getTokenTypeEnum() == TokenType.REFRESH_TOKEN):
+                    RT1 = grant
+
+            print "RT1 hashed code: " + RT1.getTokenCode()
+            RT1.getAttributes().getAttributes().put("claim1", "value1")
+            grantService.mergeSilently(RT1)
+
+            return True
+
+        responseAsJsonObject.accumulate("refresh_token", refreshToken)
+        print "Refresh token: " + refreshToken
+
+        clientId = context.getTokenGrant().getClientId()
+        print "ClientId: " + clientId
+
+        grantId = authorizationGrantList.getAuthorizationGrantByRefreshToken(clientId, refreshToken).getGrantId()
+        print "grantId: " + grantId
+        responseAsJsonObject.accumulate("grant_id", grantId)
+
+        grants = grantService.getGrantsByGrantId(grantId)
+
+        RT = {}
+        for grant in grants:
+            if (grant.getTokenTypeEnum() == TokenType.REFRESH_TOKEN):
+                RT = grant
+        print "RT hashed code: " + RT.getTokenCode()
 
 
+        valueFromAT = RT.getAttributes().getAttributes().get("claim1")
+        print "valueFromAT: " + valueFromAT
+        responseAsJsonObject.accumulate("claim1", valueFromAT)
+
+        return True
+
+
+```
 
 
 **/opt/gluu/jetty/oxauth/logs/oxauth_script.log**
