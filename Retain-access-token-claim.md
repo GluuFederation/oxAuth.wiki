@@ -1,5 +1,5 @@
 Create client : 
-* with access token as jwt (`accessTokenAsJwt=true`)
+* with access token as jwt ( `accessTokenAsJwt=true` )
 * invoke introspection script during access token creation (`runIntrospectionScriptBeforeAccessTokenAsJwtCreationAndIncludeClaims=true`)
 * Add introspection script and add it to client (otherwise it will not be invoked) 
 
