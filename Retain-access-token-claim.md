@@ -120,9 +120,9 @@ class Introspection(IntrospectionType):
                 if (grant.getTokenTypeEnum() == TokenType.REFRESH_TOKEN):
                     RT1 = grant
 
-            print "RT1 hashed code: " + RT1.getTokenCode()
-            RT1.getAttributes().getAttributes().put("claim1", "value1")
-            grantService.mergeSilently(RT1)
+                    print "RT1 hashed code: " + RT1.getTokenCode()
+                    RT1.getAttributes().getAttributes().put("claim1", "value1")
+                    grantService.mergeSilently(RT1)
 
             return True
 
