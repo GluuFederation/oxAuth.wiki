@@ -124,7 +124,7 @@ class Introspection(IntrospectionType):
                     RT1.getAttributes().getAttributes().put("claim1", "value1")
                     grantService.mergeSilently(RT1)
 
-            return True
+                    return True
 
         responseAsJsonObject.accumulate("refresh_token", refreshToken)
         print "Refresh token: " + refreshToken
