@@ -33,7 +33,7 @@ def prepareForStep(self, step, context):
 	
 ```
 
-3. In order to resume flow after the redirection we have to invoke a similar URL ` https://my.gluu.server/postlogin.htm` from the third party app which takes the flow back to the authenticate method of the custom script.
+3. In order to resume flow after the redirection we have to invoke a similar URL ` https://my.gluu.server/postlogin.htm?param=123` from the third party app which takes the flow back to the authenticate method of the custom script.
 So create an xhtml page `postlogin.xhtml` which will look like this :
 ```
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
