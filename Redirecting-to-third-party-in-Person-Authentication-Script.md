@@ -51,4 +51,4 @@ So create an xhtml page `postlogin.xhtml` which will look like this :
 </html>
 ```
 
-4. The `<f:viewAction action="#{authenticator.authenticate}" />` in step 3 takes us to the `  def authenticate(self, configurationAttributes, requestParameters, step):`. Here you can use parameters from request (` param = ServerUtil.getFirstValue(requestParameters, "param-name") `) ,perform the state check and finally, return false/true from this method.
+4. The `<f:viewAction action="#{authenticator.authenticate}" />` in step 3 takes us to the `  def authenticate(self, configurationAttributes, requestParameters, step):`. Here you can use parameters from request (` param = ServerUtil.getFirstValue(requestParameters, "param-name") `) , perform the state check and finally, return false / true from this method.
