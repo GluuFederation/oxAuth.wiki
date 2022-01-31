@@ -1,5 +1,5 @@
 
-## Developer notes: Redirecting to a third-party application and back in a Person authentication custom script.
+## Developer notes: Redirecting to a third-party application and back from a Person authentication custom script.
 
 In many cases of user authentication ( and also consent gathering) there might be a need to redirect to a third party application to perform some operation and return the control back to authentication steps of the custom script. Please apply these steps to a person authentication script in such a scenario.
 
