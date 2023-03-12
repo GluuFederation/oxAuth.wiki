@@ -1,10 +1,8 @@
-# OxAuth Certification
-
-## 1. Previous steps for certification.
+# 1. Previous steps for certification.
 
 In order to `certify`, some modifications must be made to the `configuration`.
 
-### 1.1. Adding and enabling of custom scripts for client registration.
+## 1.1. Adding and enabling of custom scripts for client registration.
 
 The `trustedClient` and `includeClaimsInIdToken` fields must be initialized to `true`.
 
@@ -60,7 +58,7 @@ Once added, it should look like the following image.
 
 ![img_3](https://user-images.githubusercontent.com/86965029/224523121-c5d36f2a-2431-4be0-b8e4-802438923d78.png)
 
-### 1.2. Create a test person with all the necessary data required for certification.
+## 1.2. Create a test person with all the necessary data required for certification.
 
 A test `person` must be `created` for use in certification testing.
 
@@ -97,7 +95,7 @@ Home Telephone:             (512) 516-2413
 Mobile Telephone Number:    (512) 516-2413
 ```
 
-### 1.3. OxAuth Configuration
+## 1.3. OxAuth Configuration
 
 To configure `OxAuth` you must go to this section as shown in the image:
 
@@ -107,11 +105,11 @@ And when you finish your configuration, proceed to save your changes by clicking
 
 ![img_13](https://user-images.githubusercontent.com/86965029/224523651-ec06e1d4-d53f-4a8a-a814-3e7156c49d12.png)
 
-#### 1.3.1. Set `rejectJwtWithNoneAlg` to `false`.
+### 1.3.1. Set `rejectJwtWithNoneAlg` to `false`.
 
 ![img_15](https://user-images.githubusercontent.com/86965029/224523710-657c4838-793a-4560-94f5-238e0351b9f3.png)
 
-#### 1.3.2. Set `defaultSubjectType` to `public`.
+### 1.3.2. Set `defaultSubjectType` to `public`.
 
 **IMPORTANT NOTE:** This configuration should only be applied for the test case: **Dynamic OP** (`oidcc-dynamic-certification-test-plan`) -> `oidcc-ensure-redirect-uri-in-authorization-request`.
 
