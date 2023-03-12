@@ -134,3 +134,34 @@ The scopes that must be enabled by default are:
 ![img_17](https://user-images.githubusercontent.com/86965029/224523966-393353ab-08e8-4fd2-aedd-e0ef12fd8335.png)
 
 To rotate the keys you can use the following script: [Key Regeneration Script](https://github.com/GluuFederation/community-edition-setup/tree/master/tools/key_regeneration)
+
+# 2. Certification report 2023-03
+
+## 2.1. Issues resolved.
+
+During this certification process, the following `issues` were found:
+
+- [Change response status 200 (Ok) by 201 (Created) for Client Registration](https://github.com/GluuFederation/oxAuth/issues/1780)
+- [The birthdate does not contain the correct format](https://github.com/GluuFederation/oxAuth/issues/1789)
+- [When trying to get a claims name, oxAuth does not return it](https://github.com/GluuFederation/oxAuth/issues/1793)
+- [Error in nonce validation](https://github.com/GluuFederation/oxAuth/issues/1795)
+- [Fix: kid not found when checking the JWT](https://github.com/GluuFederation/oxAuth/issues/1797)
+- [Fix: Client registration error when sector identifier is bad](https://github.com/GluuFederation/oxAuth/issues/1799)
+- [Fix: Error in authorization endpoint when request_uri is passed with JWT and contains response_mode: form_post](https://github.com/GluuFederation/oxAuth/issues/1801)
+- [Fix: Change invalid_claims_redirect_uri to invalid_client_metadata when registering a client with initiate_login_uri](https://github.com/GluuFederation/oxAuth/issues/1803)
+
+## 2.2. Certified profiles.
+
+The profiles that were certified were:
+
+- **Basic OP**: https://www.certification.openid.net/plan-detail.html?plan=V3cZ2tZoAuSUh&public=true
+- **Implicit OP**: https://www.certification.openid.net/plan-detail.html?plan=jeoOfTtRrT6Uu&public=true
+- **Hybrid OP**: https://www.certification.openid.net/plan-detail.html?plan=f5feyFV9Ioe5Z&public=true
+- **Config OP**: https://www.certification.openid.net/plan-detail.html?plan=Dw9MtuUnhTMEr&public=true
+- **Dynamic OP**: https://www.certification.openid.net/plan-detail.html?plan=jWo4LCaJMouVR&public=true
+- **Form Post OP**: 
+  - **Basic OP**: https://www.certification.openid.net/plan-detail.html?plan=AKEzxVuxuWx0U&public=true
+  - **Implicit OP**: https://www.certification.openid.net/plan-detail.html?plan=0pshqSwr6N77G&public=true
+  - **Hybrid OP**: https://www.certification.openid.net/plan-detail.html?plan=YXNa2Uz3Jl7Dm&public=true
+- **3rd Party-Init OP**: https://www.certification.openid.net/plan-detail.html?plan=h7vmfQWBeWomS&public=true
+
