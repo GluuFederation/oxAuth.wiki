@@ -205,7 +205,7 @@ Update Token script:
         context.getClaims().setClaim("claim_name", "claimValue")
 ```
 ### Step E: Access the critical resource with new Access token:
-The access token contains needed scope because the scopes were updated in Step 
+The access token contains needed scope because the scopes were updated in Step D,  point 5
 
 
 ## Update token script
