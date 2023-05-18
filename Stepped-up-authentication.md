@@ -62,17 +62,19 @@ end
 rect rgb(211,211,211)
 Website->> Website: Extract the user info from id_token and save in website's session (not to be confused with Auth Server session)
 end
+
 rect rgb(212, 238, 227)
 Website->>API: request some endpoint
 API->>API:  Enforce<br> presence of <br> 'otp' scope<br> in  access_token
 API->>Website: 401 Unauthorized<br>WWW-Authenticate: <br>Bearer error="insufficient_user_authentication" 
 
-Website->>Browser:  redirect to AS, <br>pass the encrypted inum <br>as login_hint (from step B)
-Browser->>Auth Server: authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&<br>login_hint=encrypted_inum
-end
+Website->>Browser:  redirect to AS
+
 
 
 rect rgb(186,225,255)
+Browser->>Auth Server: authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&<br>login_hint=encrypted_inum
+end
 Auth Server->>Auth Server:  Get encrypted user inum,<br>from login_hint, and decrypt<br>return None, if inum not found<br> 
 Auth Server->>Browser:  Display OTP Page
 Person->>Browser:  enter OTP
