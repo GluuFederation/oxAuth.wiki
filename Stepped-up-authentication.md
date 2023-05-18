@@ -62,6 +62,7 @@ Website->>Auth Server: login request /authorize?response_type=code id_token
 Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token <br>e.g. encrypted inum
 Auth Server ->>Website: return id_token and code
 end
+Website->> Website: Extract the user info from id_token and save in website's session (not to be confused with Auth Server session)
 rect rgb(212, 238, 227)
 Website->>API: request some endpoint
 API->>API:  Enforce<br> presence of <br> 'otp' scope<br> in  access_token
@@ -71,7 +72,7 @@ Website->>Browser:  redirect to AS, <br>pass the encrypted inum <br>as login_hin
 Browser->>Auth Server: authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&<br>login_hint=encrypted_inum
 end
 
-Website->> Website: Extract the user info from id_token and save in website's session (not to be confused with Auth Server session)
+
 rect rgb(186,225,255)
 Auth Server->>Auth Server:  Get encrypted user inum,<br>from login_hint, and decrypt<br>return None, if inum not found<br> 
 Auth Server->>Browser:  Display OTP Page
