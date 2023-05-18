@@ -69,7 +69,7 @@ API->>API:  Enforce<br> presence of <br> 'otp' scope<br> in  access_token
 API->>Website: 401 Unauthorized<br>WWW-Authenticate: <br>Bearer error="insufficient_user_authentication" 
 
 Website->>Browser:  redirect to AS
-
+end
 
 
 rect rgb(186,225,255)
