@@ -120,7 +120,9 @@ end
 ### Step B: Website (RP) extracts the user info from id_token:
 The Website (RP / client) should extract the user info from id_token and save in website's session.
 The website's session should not be confused with the Auth Server's session. Anything session information that the website wishes to access from the Auth server should be extracted from the id_token only. The Auth Server sessions are state-less and any session related information 
-### Step C: Stepped-up authentication
+### Step C: 
+
+### Step D: Stepped-up authentication
 1. call /authorize endpoint with login_hint=encrypted_inum
 1. Use `login_hint`, `id_token_hint` or `request`-jwe to identify the user in Person Authentication script used to perform the additional authentication step.
 
