@@ -128,6 +128,7 @@ UpdateToken script:
 1. Website calls /authorize endpoint with login_hint=encrypted_inum, which was previously extracted from id_token in Step B
 1. Use `login_hint`, `id_token_hint` or `request`-jwe to identify the user in Person Authentication script used to perform the additional authentication step.
 
+Stepped-up Authn Person Authentication script:
 ```
  def prepareForStep(self, configurationAttributes, requestParameters, step):
         print "OTP test. Prepare for steps %s" %step
@@ -186,7 +187,9 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 ```
 
 5: Update AT with relevant scope
-This is done via the Update Token script
+Check the session variable "enforce_scope" and add the "scope" to the Access token. 
+You can also modify Access token header claims and regular claims using the `modifyAccessToken` in the Update Token Script.
+Update Token script:
 ```
     def modifyAccessToken(self, accessToken, context):
 
@@ -203,6 +206,7 @@ This is done via the Update Token script
 ```
 ### Step E: Access the critical resource with new Access token:
 The access token contains needed scope because the scopes were updated in Step 
+
 
 ## Update token script
 
