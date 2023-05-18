@@ -93,7 +93,7 @@ end
 
 ```
 
-### Step 1: Ensure id_token has some info to identify the user:
+### Step A: Ensure id_token has some info to identify the user:
 1. In this example, we will store the encrypted inum of the user as a "custom claim" in the id_token.
 1. When the user logs in for the very first time and performs basic authentication, the Update Token script can be used to place a custom claim containing some user identification.   
 1. A good practice is to not put the primary key / user identifier in plain text
@@ -117,10 +117,10 @@ end
         
         return True
 ```
-### Step 2: Website (RP) extracts the user info from id_token:
+### Step B: Website (RP) extracts the user info from id_token:
 The Website (RP / client) should extract the user info from id_token and save in website's session.
 The website's session should not be confused with the Auth Server's session. Anything session information that the website wishes to access from the Auth server should be extracted from the id_token only. The Auth Server sessions are state-less and any session related information 
-### Step 2:
+### Step C: Stepped-up authentication
 1. call /authorize endpoint with login_hint=encrypted_inum
 1. When a stepped-up authentication method is invoked, this unique identifier is extracted from the id_token by the app (RP / client) and passed to the `/authorize` endpoint in a parameter like login_hint. Alternatively, the user can also use `id_token_hint` or pass multiple session parameters using the request parameter named as `request` which is a jwe
 
