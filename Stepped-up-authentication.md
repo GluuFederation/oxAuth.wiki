@@ -187,8 +187,8 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 ```
 
 5: Update AT with relevant scope
-Check the session variable "enforce_scope" and add the "scope" to the Access token. 
-You can also modify Access token header claims and regular claims using the `modifyAccessToken` in the Update Token Script.
+* Check the session variable "enforce_scope" and add the "scope" to the Access token. 
+* You can also modify Access token header claims and regular claims using the `modifyAccessToken` in the Update Token Script.
 Update Token script:
 ```
     def modifyAccessToken(self, accessToken, context):
