@@ -150,8 +150,8 @@ The website's session should not be confused with the Auth Server's session. Any
         else:
             return False
 ```
-2. Validate user otp
-3. "enforce_scope=otp", add to session
+3. Validate user otp
+4. "enforce_scope=otp", add to session
 
 ```
 def authenticate(self, configurationAttributes, requestParameters, step):
