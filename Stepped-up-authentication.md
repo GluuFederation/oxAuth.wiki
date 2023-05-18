@@ -3,8 +3,9 @@ While navigating through an application, a user is challenged to produce an addi
 
 Consider the following sequence of events :
 1. A user is logged in to an app using very basic authentication mechanism. Say login- password.
-2. When the user attempts to access a critical resource, he is presented with another authentication step say otp.
-3. The user after successful authentication has the needed access token to access the critical resource.
+2. The user navigates through the app.
+3. When the user attempts to access a critical resource, he is presented with another authentication step say otp.
+4. The user, after successful authentication, has the needed access token to access the critical resource.
  
 ```mermaid
 
