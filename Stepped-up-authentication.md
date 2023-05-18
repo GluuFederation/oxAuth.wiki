@@ -181,7 +181,7 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 
 ```
 
-## Step 5: Update AT with relevant scope
+### Step 5: Update AT with relevant scope
 This is done via the Update Token script
 ```
     def modifyAccessToken(self, accessToken, context):
@@ -193,8 +193,12 @@ This is done via the Update Token script
         enforce_scope = sessionId.getSessionAttributes().get("enforce_scope ")
 	if enforce_scope not None:
                context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("existingScope1", "existingScope2", "mynewscope"))
-```
 
+        context.getHeader().setClaim("custom_header_name", "custom_header_value")
+        context.getClaims().setClaim("claim_name", "claimValue")
+```
+### Step 6: Access the critical resource with new Access token:
+The access token contains needed scope because the scopes were updated in Step 
 ## Update token script
 
 ```
