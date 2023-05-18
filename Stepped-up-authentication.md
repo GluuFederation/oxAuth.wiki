@@ -96,7 +96,7 @@ end
 In this example, we store the encrypted inum of the user as a "custom claim" in the id_token. 
 1. A good practice is to not put the primary key / user identifier in plain text
 
-
+UpdateToken script:
 ```
    def modifyIdToken(self, jsonWebResponse, context):
         print "Update token script. Modify idToken: %s" % jsonWebResponse
