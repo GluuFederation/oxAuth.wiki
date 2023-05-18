@@ -95,7 +95,7 @@ end
 1. In this example, we will store the encrypted inum of the user as a "custom claim" in the id_token.
 1. When the user logs in for the very first time and performs basic authentication, the Update Token script can be used to place a custom claim containing some user identification.   
 1. A good practice is to not put the primary key / user identifier in plain text
-1. When a stepped-up authentication method is invoked, this unique identifier is extracted from the id_token by the app (RP / client) and passed to the `/authorize` endpoint in a parameter like login_hint. Alternatively, the user can also use `id_token_hint` or pass multiple session parameters using the request parameter named as `request` which is a jwe
+
 
 ```
    def modifyIdToken(self, jsonWebResponse, context):
@@ -116,9 +116,9 @@ end
         return True
 ```
 
-### Step 7-12:
+### Step 2:
 1. call /authorize endpoint with login_hint=encrypted_inum
-2. Instead of login_hint, the implementation can use `id_token_hint` in the request parameter or jwe `request` object in the request parameter containing all the parameters that will identify the user and his session. 
+1. When a stepped-up authentication method is invoked, this unique identifier is extracted from the id_token by the app (RP / client) and passed to the `/authorize` endpoint in a parameter like login_hint. Alternatively, the user can also use `id_token_hint` or pass multiple session parameters using the request parameter named as `request` which is a jwe
 
 ### Step 13-20:
 1. Extract user info from `login_hint`, `id_token_hint` or `request`-jwe.
