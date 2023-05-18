@@ -59,7 +59,9 @@ Website->>Auth Server: login request /authorize?response_type=code id_token
 Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token <br>e.g. encrypted inum
 Auth Server ->>Website: return id_token and code
 end
+rect rgb(211,211,211)
 Website->> Website: Extract the user info from id_token and save in website's session (not to be confused with Auth Server session)
+end
 rect rgb(212, 238, 227)
 Website->>API: request some endpoint
 API->>API:  Enforce<br> presence of <br> 'otp' scope<br> in  access_token
