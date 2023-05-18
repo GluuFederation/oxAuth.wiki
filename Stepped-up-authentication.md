@@ -43,7 +43,7 @@ Auth Server->> Website: Return Access Token with scope containing OTP
 ```mermaid
 
 sequenceDiagram
-title Mapping OAuth Scopes to ACR
+title Implementation Stepped-up authn in Gluu's Authentication server
 
 actor Person
 participant Browser
