@@ -42,6 +42,26 @@ Auth Server->> Website: Return Access Token with scope containing OTP
 1. When the user logs in for the very first time and performs basic authentication, the Update Token script can be used to place a custom claim containing some user identification.   
 1. A good practice is to not put the primary key / user identifier in plain text
 1. When a stepped-up authentication method is invoked, this unique identifier is extracted from the id_token by the app (RP / client) and passed to the `/authorize` endpoint in a parameter like login_hint. Alternatively, the user can also use `id_token_hint` or pass multiple session parameters using the request parameter named as `request` which is a jwe
+
+```
+   def modifyIdToken(self, jsonWebResponse, context):
+        print "Update token script. Modify idToken: %s" % jsonWebResponse
+        sessionIdService = CdiUtil.bean(SessionIdService)
+        session = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
+        userService = CdiUtil.bean(UserService)
+        user_name = session.getSessionAttributes().get("auth_user")                
+        foundUser = userService.getUserByAttribute("uid", user_name)        
+        userInum = foundUser.getAttribute("inum") 
+        
+        encryptedInum = CdiUtil.bean(EncryptionService).encrypt(userInum)
+        print encryptedInum 
+        
+        #custom claim in id_token
+        jsonWebResponse.getClaims().setClaim("someFancyName", encryptedInum)
+        
+        return True
+```
+
  
 ```mermaid
 
@@ -98,25 +118,7 @@ end
 
 1. The client should be configured to return id_token (hybrid flow)
 3. Update token script should be updated to return encrypted inum in id_token.
-```
 
-   def modifyIdToken(self, jsonWebResponse, context):
-        print "Update token script. Modify idToken: %s" % jsonWebResponse
-        sessionIdService = CdiUtil.bean(SessionIdService)
-        session = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
-        userService = CdiUtil.bean(UserService)
-        user_name = session.getSessionAttributes().get("auth_user")                
-        foundUser = userService.getUserByAttribute("uid", user_name)        
-        userInum = foundUser.getAttribute("inum") 
-        print userInum
-        encryptedInum = CdiUtil.bean(EncryptionService).encrypt(userInum)
-        print encryptedInum 
-        #custom claim in id_token
-        jsonWebResponse.getClaims().setClaim("someFancyName", encryptedInum)
-        #print "Update token script. After modify idToken: %s" % jsonWebResponse
-        #jsonWebResponse.getClaims().setClaim("someFancyName", "madhu")
-        return True
-```
 
 ### Step 7-12:
 1. call /authorize endpoint with login_hint=encrypted_inum
