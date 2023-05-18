@@ -181,8 +181,8 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 
 ```
 
-## Step 22: 
-
+## Step 5: Update AT with relevant scope
+This is done via the Update Token script
 ```
     def modifyAccessToken(self, accessToken, context):
 
