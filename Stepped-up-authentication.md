@@ -37,8 +37,9 @@ Auth Server->> Website: Return Access Token with scope containing OTP
 
 ## Implementation details 
 
-### 1. Ensure id_token has some info to identify the user:
-In this example, 
+### Step 1: Ensure id_token has some info to identify the user:
+In this example, we will store the encrypted inum of the user as a "custom claim" in the id_token.
+When the user logs in for the very first time and performs basic authentication, the Update Token script can be used to place a custom claim containing some user identification.   
 
 ```mermaid
 
@@ -51,7 +52,7 @@ participant Website
 participant Auth Server
 participant API
 autonumber
-rect rgb(191, 223, 255)
+rect rgb(255, 223, 211)
 Website->>Browser: html login form
 Person->>Browser: Update PII
 Browser->>Website: POST 
@@ -59,7 +60,7 @@ Website->>Auth Server: login request /authorize?response_type=code id_token
 Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token <br>e.g. encrypted inum
 Auth Server ->>Website: return id_token and code
 end
-rect rgb(181, 200, 255)
+rect rgb(212, 238, 227)
 Website->>API: request some endpoint
 API->>API:  Enforce<br> presence of <br> 'otp' scope<br> in  access_token
 API->>Website: 401 Unauthorized<br>WWW-Authenticate: <br>Bearer error="insufficient_user_authentication" 
@@ -67,7 +68,7 @@ Website->>Website: Extract the encrypted inum from id_token
 Website->>Browser:  redirect to AS, <br>pass the encrypted inum <br>as login_hint
 Browser->>Auth Server: authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&<br>login_hint=encrypted_inum
 end
-rect rgb(190, 200, 255)
+rect rgb(186,225,255)
 Auth Server->>Auth Server:  Get encrypted user inum,<br>from login_hint, and decrypt<br>return None, if inum not found<br> 
 Auth Server->>Browser:  Display OTP Page
 Person->>Browser:  enter OTP
