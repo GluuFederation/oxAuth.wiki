@@ -116,12 +116,16 @@ UpdateToken script:
         return True
 ```
 ### Step B: Website (RP) extracts the user info from id_token:
-The Website (RP / client) should extract the user info from id_token and save in website's session.
-The website's session should not be confused with the Auth Server's session. Anything session information that the website wishes to access from the Auth server should be extracted from the id_token only. The Auth Server sessions are state-less and any session related information 
-### Step C: Website detects critical resource and request stepped up authentication
+1. The Website (RP / client) should extract the user info from id_token and save it in the website's session.
+2. The website's session should not be confused with the Auth Server's session. 
+3. The Auth Server sessions are state-less and any session related information that the website wishes to consume can only be that which can be extracted from an id_token.
+
+### Step C: Critical Resource accessed by user.
+1. Website detects critical resource, examines the Access token presented by the client.
+2. Redirects to RP for stepped-up authentication
 
 ### Step D: Stepped-up authentication
-1. call /authorize endpoint with login_hint=encrypted_inum
+1. Website calls /authorize endpoint with login_hint=encrypted_inum, which was previously extracted from id_token in Step B
 1. Use `login_hint`, `id_token_hint` or `request`-jwe to identify the user in Person Authentication script used to perform the additional authentication step.
 
 ```
