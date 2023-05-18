@@ -122,10 +122,8 @@ The Website (RP / client) should extract the user info from id_token and save in
 The website's session should not be confused with the Auth Server's session. Anything session information that the website wishes to access from the Auth server should be extracted from the id_token only. The Auth Server sessions are state-less and any session related information 
 ### Step C: Stepped-up authentication
 1. call /authorize endpoint with login_hint=encrypted_inum
-1. When a stepped-up authentication method is invoked, this unique identifier is extracted from the id_token by the app (RP / client) and passed to the `/authorize` endpoint in a parameter like login_hint. Alternatively, the user can also use `id_token_hint` or pass multiple session parameters using the request parameter named as `request` which is a jwe
+1. Use `login_hint`, `id_token_hint` or `request`-jwe to identify the user in Person Authentication script used to perform the additional authentication step.
 
-### Step 13-20:
-1. Extract user info from `login_hint`, `id_token_hint` or `request`-jwe.
 ```
  def prepareForStep(self, configurationAttributes, requestParameters, step):
         print "OTP test. Prepare for steps %s" %step
