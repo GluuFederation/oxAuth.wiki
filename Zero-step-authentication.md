@@ -117,3 +117,11 @@ URL as follows :
 
 https://my.gluu.server/oxauth/authorize.htm?scope=openid+profile+email+user_name&acr_values=zeroStep&response_type=code&redirect_uri=https%3A%2F%2Foidcdebugger.com%2Fdebug&state=5aebfb0b-53bc-42e0-b970-cba48094f02e&nonce=1fa46836-8414-4721-bc3b-efbbcaed3487&client_id=0711c83d-ae06-43b0-ae2c-1905d30f3399&uid=mike1&password=mike1
 ```
+
+### Security concerns
+Instead of sending userId and password, a hashed equivalent of the same can be sent in the URL
+
+say -
+```
+encryptedInum = CdiUtil.bean(EncryptionService).encrypt(userInum)
+```
