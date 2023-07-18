@@ -82,8 +82,8 @@ class PersonAuthentication(PersonAuthenticationType):
             identity.setWorkingParameter("client_id",client_id);
 
             facesService = CdiUtil.bean(FacesService)
-            server_url =   "/oxauth/postlogin.htm"
-            facesService.redirectToExternalURL(server_url)
+            postlogin_url =   "/oxauth/postlogin.htm"
+            facesService.redirectToExternalURL(postlogin_url)
             return True
         else:
             return False
