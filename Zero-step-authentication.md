@@ -45,9 +45,9 @@ class PersonAuthentication(PersonAuthenticationType):
             print "ZeroStep. Authenticate for step 1"
 
             identity = CdiUtil.bean(Identity)
-            uid = ServerUtil.getFirstValue(requestParameters, "uid")
-            password = ServerUtil.getFirstValue(requestParameters, "password")
-            clientId = ServerUtil.getFirstValue(requestParameters, "client_id")
+            uid = identity.getWorkingParameter("uid")
+            password = identity.getWorkingParameter("password")
+            clientId = identity.getWorkingParameter("client_id")
             
             
             if (StringHelper.isNotEmptyString(clientId) and StringHelper.equalsIgnoreCase(clientId,"0711c83d-ae06-43b0-ae2c-1905d30f3399")):
@@ -76,8 +76,13 @@ class PersonAuthentication(PersonAuthenticationType):
             password = ServerUtil.getFirstValue(requestParameters, "password")
             clientId = ServerUtil.getFirstValue(requestParameters, "client_id")
             
+            identity = CdiUtil.bean(Identity)
+            identity.setWorkingParameter("uid",uid);
+            identity.setWorkingParameter("password",password);
+            identity.setWorkingParameter("client_id",client_id);
+
             facesService = CdiUtil.bean(FacesService)
-            server_url =   "/oxauth/postlogin.htm?uid="+uid+"&password="+password+"&client_id="+clientId
+            server_url =   "/oxauth/postlogin.htm"
             facesService.redirectToExternalURL(server_url)
             return True
         else:
