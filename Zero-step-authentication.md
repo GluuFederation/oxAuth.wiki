@@ -1,3 +1,9 @@
+Points
+1. front channel call to the /authorize endpoint with parameters `uid` and `password`
+2. On the same lines as ROPC flow.
+3. Cookies can be persisted as demonstrated in the example.
+4. Session is created underneath the hood, by the jans-auth server. 
+
 ### Script
 
 ```
