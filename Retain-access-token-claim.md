@@ -1,3 +1,5 @@
+Reference - https://support.gluu.org/access-management/9401/access-token-introspection-script-how-to-retain-claim/
+
 Create client : 
 * with access token as jwt ( `accessTokenAsJwt=true` )
 * invoke introspection script during access token creation (`runIntrospectionScriptBeforeAccessTokenAsJwtCreationAndIncludeClaims=true`)
