@@ -1,4 +1,4 @@
-Points
+### Notes:
 1. front channel POST request to the /authorize endpoint with parameters `uid` and `password` 
 2. On the same lines as ROPC flow.
 3. Cookies can be persisted as demonstrated in the example.
